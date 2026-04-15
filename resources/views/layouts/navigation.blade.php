@@ -15,8 +15,20 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link href="/rices" :active="request()->is('rices*')">
+                    {{ __('Rice Inventory') }}
+                </x-nav-link>
+
+                <x-nav-link href="/orders" :active="request()->is('orders*')">
+                    {{ __('Order Management') }}
+                </x-nav-link>
+
+                <x-nav-link href="/payments/history" :active="request()->is('payments*')">
+                    {{ __('Payment History') }}
+                </x-nav-link>
                 </div>
             </div>
+            
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">

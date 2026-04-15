@@ -1,18 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+   <x-app-layout>
+
+   <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('ORDER MENU') }}
+        </h2>
+    </x-slot>
+    
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <title>Document</title>
-</head>
-<body>
-<div class="container">
+    <div class="container">
     <div class="product-card">
-        <h1>Order Management</h1>
+        
         <a href="/orders/create" class="btn-save" style="text-decoration:none;">+ Create New Order</a>
 
-        <table class="product-table" style="margin-top: 20px;">
+        <table class="product-table" style="margin-bottom: 10px;">
             <thead>
                 <tr>
                     <th>Rice Name</th>
@@ -33,9 +34,9 @@
                     <td>
                     @if($order->status == 'Unpaid')
                         <form action="/payments/process/{{ $order->id }}" method="POST">
-                            @csrf
-                            <button type="submit" class="btn-save" style="background-color: #27ae60;">Pay Now</button>
-                        </form>
+                        @csrf
+                        <button type="submit">Pay Now</button>
+                    </form>
                     @else
                         <span style="color: #27ae60; font-weight: bold;">✔ Paid</span>
                     @endif
@@ -46,5 +47,4 @@
         </table>
     </div>
 </div>
-</body>
-</html>
+</x-app-layout>

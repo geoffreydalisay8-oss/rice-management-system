@@ -1,15 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+ <x-app-layout>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <title>Document</title>
-</head>
-<body>
-    <div class="container">
+
+
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('PAYMENT HISTORY') }}
+        </h2>
+    </x-slot>
+ <div class="container">
     <div class="product-card">
-        <h1>Payment History</h1>
         <table class="product-table">
             <thead>
                 <tr>
@@ -30,10 +30,7 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="back-link">
-            <a href="/orders">Back to Orders</a>
-        </div>
+        
     </div>
 </div>
-</body>
-</html>
+</x-app-layout>

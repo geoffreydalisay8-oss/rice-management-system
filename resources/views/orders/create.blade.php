@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
     <link rel="stylesheet" href="{{ asset('css/style2.css') }}">
-    <title>Document</title>
-</head>
-<body>
+
+    
     <div class="container">
     <div class="product-card">
         <h1>Create New Order</h1>
@@ -27,9 +24,16 @@
                 <input type="number" name="quantity_kg" min="1" required>
             </div>
 
+
+            
+
             <button type="submit" class="btn-save">Save Order</button>
+
+            <hr class="separator">
+
+            <div class="back-link">
+            <a href="/orders">Back to Menu</a>
+        </div>
         </form>
     </div>
 </div>
-</body>
-</html>

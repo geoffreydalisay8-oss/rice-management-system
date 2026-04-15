@@ -8,8 +8,9 @@ body {
 }
 
 .container {
-    width: 95%;
-    max-width: 900px;
+    
+    max-width: 1000px;
+    max-height: 1000px;
 }
 
 .product-card {

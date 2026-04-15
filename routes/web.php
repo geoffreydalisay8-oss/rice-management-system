@@ -2,18 +2,25 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RiceController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Models\Rice;
+use App\Models\Order;
+use App\Models\Payment;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return view('dashboard', [
+        'rice_list' => Rice::all(), // For Inventory table & Order dropdown
+        'all_orders' => Order::with('rice')->latest()->get(), // For Orders table
+        'payments' => Payment::with('order.rice')->latest()->get() // For Payment history
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

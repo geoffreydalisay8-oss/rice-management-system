@@ -3,14 +3,15 @@
 namespace App\Http\Controllers;
 use App\Models\Payment;
 use Illuminate\Http\Request;
-use App\Models\order;
+use App\Models\Order;
 class PaymentController extends Controller
 {
    
     // Record payment and update status
-    public function process($order_id)
-    {
-        $order = Order::find($order_id);
+   public function process($order_id) {
+    $order = Order::find($order_id);
+
+
 
         // 1. Record payment transaction
         $payment = new Payment();
@@ -22,7 +23,7 @@ class PaymentController extends Controller
         $order->status = 'Paid';
         $order->save();
 
-        return redirect('/payments/history')->with('success', 'Payment Recorded!');
+        return redirect('/payments/history');
     }
 
     // Display payment history
